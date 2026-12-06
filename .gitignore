@@ -8,3 +8,4 @@
 .env
 .github/
 Deploy.ps1
+deploy.sh

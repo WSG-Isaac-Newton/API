@@ -123,6 +123,7 @@ return function (ContainerBuilder $containerBuilder) {
                     'databases' => [
                         'default' => ['connection' => 'default'],
                         'poll' => ['connection' => 'poll'],
+                        'event' => ['connection' => 'event'],
                     ],
                     'connections' => [
                         'default' => new MySQLDriverConfig(
@@ -145,6 +146,16 @@ return function (ContainerBuilder $containerBuilder) {
                             ),
                             queryCache: true,
                         ),
+                        'event' => new MySQLDriverConfig(
+                            connection: new TcpConnectionConfig(
+                                database: $settings->get('db')['event']['database'],
+                                host: $settings->get('db')['event']['host'],
+                                port: (int) ($_ENV['DB_PORT'] ?? 3306),
+                                user: $settings->get('db')['event']['username'],
+                                password: $settings->get('db')['event']['password'],
+                            ),
+                            queryCache: true,
+                        ),
                     ]
                 ])
             );
@@ -154,6 +165,12 @@ return function (ContainerBuilder $containerBuilder) {
         {
             $dbal = $c->get(DatabaseProviderInterface::class);
             return $dbal->database('poll');
+        },
+
+        "db.event" => function (ContainerInterface $c)
+        {
+            $dbal = $c->get(DatabaseProviderInterface::class);
+            return $dbal->database('event');
         },
         
         ORMInterface::class => function (ContainerInterface $c)

@@ -8,6 +8,7 @@ use App\Application\Actions\Directory\MarkEventStatusAction;
 use App\Application\Actions\Directory\PopEventQueueAction;
 use App\Application\Actions\Member\CreateBirthdayAction;
 use App\Application\Actions\Member\ListBirthdaysAction;
+use App\Application\Controllers\EventPinsController;
 use App\Application\Controllers\PollsController;
 use App\Application\Controllers\PuzzlesController;
 use Psr\Http\Message\ResponseInterface as Response;
@@ -62,5 +63,13 @@ return function (App $app) {
         $routeGroup->get('', [PuzzlesController::class, 'index']);
         $routeGroup->get('/advertisement', [PuzzlesController::class, 'advertisement']);
         $routeGroup->get('/{fileName}', [PuzzlesController::class, 'show']);
+    });
+
+    $app->group('/events', function (RouteGroup $routeGroup) {
+        $routeGroup->group('/pins', function (RouteGroup $pinsRouteGroup) {
+            $pinsRouteGroup->get('', [EventPinsController::class, 'index']);
+            $pinsRouteGroup->put('/{id}', [EventPinsController::class, 'update']);
+            $pinsRouteGroup->delete('/{id}', [EventPinsController::class, 'destroy']);
+        });
     });
 };

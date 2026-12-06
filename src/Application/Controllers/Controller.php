@@ -34,6 +34,11 @@ abstract class Controller
 			->withBody($stream);
     }
 
+    protected function respondCreated(Response $response): Response
+    {
+        return $response->withStatus(201);
+    }
+
     protected function respondNoContent(Response $response): Response
     {
         return $response->withStatus(204);

@@ -15,10 +15,10 @@ return function (ContainerBuilder $containerBuilder) {
             return new Settings([
                 'timezone' => $_ENV['TIMEZONE'] ?? 'UTC',
                 'displayErrorDetails' => filter_var($_ENV['DEBUG'], FILTER_VALIDATE_BOOLEAN), // Should be set to false in production
-                'logError'            => false,
+                'logError'            => true,
                 'logErrorDetails'     => false,
                 'logger' => [
-                    'name' => 'slim-app',
+                    'name' => 'API',
                     'path' => isset($_ENV['docker']) ? 'php://stdout' : __DIR__ . '/../logs/app.log',
                     'level' => Logger::DEBUG,
                 ],
@@ -44,12 +44,12 @@ return function (ContainerBuilder $containerBuilder) {
                         'username' => $_ENV['DB_EVENT_USERNAME'] ?? $_ENV['DB_USERNAME'],
                         'password' => $_ENV['DB_EVENT_PASSWORD'] ?? $_ENV['DB_PASSWORD'],
                     ],
-                    'birthday' => [
-                        'driver'   => $_ENV['DB_BIRTHDAY_DRIVER'] ?? $_ENV['DB_DRIVER'],
-                        'host'     => $_ENV['DB_BIRTHDAY_HOST'] ?? $_ENV['DB_HOST'],
-                        'database' => $_ENV['DB_BIRTHDAY_DATABASE'] ?? 'birthday',
-                        'username' => $_ENV['DB_BIRTHDAY_USERNAME'] ?? $_ENV['DB_USERNAME'],
-                        'password' => $_ENV['DB_BIRTHDAY_PASSWORD'] ?? $_ENV['DB_PASSWORD'],
+                    'member' => [
+                        'driver'   => $_ENV['DB_MEMBER_DRIVER'] ?? $_ENV['DB_DRIVER'],
+                        'host'     => $_ENV['DB_MEMBER_HOST'] ?? $_ENV['DB_HOST'],
+                        'database' => $_ENV['DB_MEMBER_DATABASE'] ?? 'member',
+                        'username' => $_ENV['DB_MEMBER_USERNAME'] ?? $_ENV['DB_USERNAME'],
+                        'password' => $_ENV['DB_MEMBER_PASSWORD'] ?? $_ENV['DB_PASSWORD'],
                     ],
                 ],
             ]);

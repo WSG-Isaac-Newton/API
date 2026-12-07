@@ -46,6 +46,7 @@ return function (ContainerBuilder $containerBuilder) {
 
             return $logger;
         },
+
         \PDO::class => function () {
             $driver = $_ENV['DB_DRIVER'];
             $host   = $_ENV['DB_HOST'];
@@ -55,15 +56,7 @@ return function (ContainerBuilder $containerBuilder) {
 
             return new \PDO("$driver:host=$host;dbname=$db", $user, $pass);
         },
-        'db.birthday' => function (\Psr\Container\ContainerInterface $c) {
-            $config = $c->get(SettingsInterface::class)->get('db')['birthday'];
-            $dsn = "{$config['driver']}:host={$config['host']};dbname={$config['database']};charset=utf8mb4";
-
-            return new \PDO($dsn, $config['username'], $config['password'], [
-                \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
-                \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
-            ]);
-        },
+        
         ResponseFactoryInterface::class => function (ContainerInterface $c) {
             return $c->get(ResponseFactory::class);
         },
@@ -124,6 +117,7 @@ return function (ContainerBuilder $containerBuilder) {
                         'default' => ['connection' => 'default'],
                         'poll' => ['connection' => 'poll'],
                         'event' => ['connection' => 'event'],
+                        'member' => ['connection' => 'member'],
                     ],
                     'connections' => [
                         'default' => new MySQLDriverConfig(
@@ -156,6 +150,15 @@ return function (ContainerBuilder $containerBuilder) {
                             ),
                             queryCache: true,
                         ),
+                        'member' => new MySQLDriverConfig(
+                            connection: new TcpConnectionConfig(
+                                database: $settings->get('db')['member']['database'],
+                                host: $settings->get('db')['member']['host'],
+                                port: (int) ($_ENV['DB_PORT'] ?? 3306),
+                                user: $settings->get('db')['member']['username'],
+                                password: $settings->get('db')['member']['password'],
+                            ),
+                        ),
                     ]
                 ])
             );
@@ -171,6 +174,12 @@ return function (ContainerBuilder $containerBuilder) {
         {
             $dbal = $c->get(DatabaseProviderInterface::class);
             return $dbal->database('event');
+        },
+
+        "db.member" => function (ContainerInterface $c)
+        {
+            $dbal = $c->get(DatabaseProviderInterface::class);
+            return $dbal->database('member');
         },
         
         ORMInterface::class => function (ContainerInterface $c)

@@ -34,6 +34,11 @@ abstract class Controller
 			->withBody($stream);
     }
 
+    protected function respondOk(Response $response): Response
+    {
+        return $response->withStatus(200);
+    }
+
     protected function respondCreated(Response $response): Response
     {
         return $response->withStatus(201);

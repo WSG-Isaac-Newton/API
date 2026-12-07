@@ -8,6 +8,7 @@ use App\Application\Actions\Directory\MarkEventStatusAction;
 use App\Application\Actions\Directory\PopEventQueueAction;
 use App\Application\Actions\Member\CreateBirthdayAction;
 use App\Application\Actions\Member\ListBirthdaysAction;
+use App\Application\Controllers\BirthdaysController;
 use App\Application\Controllers\EventPinsController;
 use App\Application\Controllers\PollsController;
 use App\Application\Controllers\PuzzlesController;
@@ -30,7 +31,7 @@ return function (App $app) {
 
     $app->group('/webhooks/congressus', function (RouteGroup $routeGroup) {
         $routeGroup->group('/member', function (RouteGroup $memberRouteGroup) {
-            $memberRouteGroup->post('/birthday', CreateBirthdayAction::class)->add("BasicAuth.BirthdayProducer");
+            $memberRouteGroup->post('/birthday', [BirthdaysController::class, 'store'])->add("BasicAuth.BirthdayProducer");
         });
 
         $routeGroup->post('/group', CreateGroupEventAction::class)->add("BasicAuth.DirectoryEventProducer");
@@ -56,7 +57,7 @@ return function (App $app) {
     });
 
     $app->group('/members', function (RouteGroup $routeGroup) {
-        $routeGroup->get('/todays-birthdays', ListBirthdaysAction::class)->add("BasicAuth.BirthdayConsumer");
+        $routeGroup->get('/todays-birthdays', [BirthdaysController::class, 'index'])->add("BasicAuth.BirthdayConsumer");
     });
 
     $app->group('/puzzles', function (RouteGroup $routeGroup) {

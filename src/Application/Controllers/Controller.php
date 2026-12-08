@@ -61,6 +61,11 @@ abstract class Controller
             ->withStatus(400);
     }
 
+    protected function respondNotFound(Response $response): Response
+    {
+        return $response->withStatus(404);
+    }
+
     protected function respondNotImplemented(Response $response): Response
     {
         return $response->withStatus(501);

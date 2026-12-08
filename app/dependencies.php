@@ -88,6 +88,13 @@ return function (ContainerBuilder $containerBuilder) {
                 Scope::DirectoryEventConsumer,
             );
         },
+        "BasicAuth.Rfid" => function (ContainerInterface $c) {
+            return new BasicAuthMiddleware(
+                $c->get(ResponseFactoryInterface::class),
+                $c->get(BasicAuthRepository::class),
+                Scope::Rfid,
+            );
+        },
 
 
         /* Puzzles */

@@ -6,16 +6,16 @@ use App\Application\Actions\Directory\CreateGroupEventAction;
 use App\Application\Actions\Directory\ListEventQueueAction;
 use App\Application\Actions\Directory\MarkEventStatusAction;
 use App\Application\Actions\Directory\PopEventQueueAction;
-use App\Application\Actions\Member\CreateBirthdayAction;
-use App\Application\Actions\Member\ListBirthdaysAction;
 use App\Application\Controllers\BirthdaysController;
 use App\Application\Controllers\EventPinsController;
 use App\Application\Controllers\PollsController;
 use App\Application\Controllers\PuzzlesController;
+use App\Application\Controllers\RfidController;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\App;
 use Slim\Interfaces\RouteCollectorProxyInterface as RouteGroup;
+use Slim\Routing\RouteCollectorProxy;
 
 return function (App $app) {
     $app->get('/openapi.yaml', function (Request $request, Response $response): Response {
@@ -56,8 +56,15 @@ return function (App $app) {
         // $group->post('/{poll_id}/votes/{member_id}', [VotesController::class, 'store']);
     });
 
-    $app->group('/members', function (RouteGroup $routeGroup) {
+    $app->group('/members', function (RouteCollectorProxy $routeGroup) {
         $routeGroup->get('/todays-birthdays', [BirthdaysController::class, 'index'])->add("BasicAuth.BirthdayConsumer");
+        
+        $routeGroup->group('', function (RouteCollectorProxy $rfidRouteGroup) {
+            $rfidRouteGroup->get('/rfid/{rfid}', [RfidController::class, 'show']);
+            $rfidRouteGroup->delete('/rfid/{rfid}', [RfidController::class, 'delete']);
+            $rfidRouteGroup->post('/rfid/{rfid}/activate', [RfidController::class, 'activate']);
+            $rfidRouteGroup->put('/{id:[0-9]+}/rfid/{rfid}', [RfidController::class, 'store']);
+        })->add('BasicAuth.Rfid');
     });
 
     $app->group('/puzzles', function (RouteGroup $routeGroup) {

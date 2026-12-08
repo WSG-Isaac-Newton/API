@@ -8,4 +8,5 @@ enum Scope: string
     case BirthdayConsumer = 'BirthdayConsumer';
     case DirectoryEventProducer = 'DirectoryEventProducer';
     case DirectoryEventConsumer = 'DirectoryEventConsumer';
+    case Rfid = 'Rfid';
 }

@@ -12,9 +12,10 @@
     "require": {
         "php": "^8.4",
         "ext-json": "*",
-        "cycle/annotated": "^4.6",
+        "cycle/annotated": "^4.7",
         "cycle/database": "^2.23",
         "cycle/orm": "^2.18",
+        "cycle/schema-builder": "^2.13",
         "monolog/monolog": "^2.8",
         "php-di/php-di": "^7.1",
         "respect/validation": "^2.5",

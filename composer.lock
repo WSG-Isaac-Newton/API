@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "513d0b91711e17dc8567b72c32c21b72",
+    "content-hash": "7e5f271199551170dad279c23f990916",
     "packages": [
         {
             "name": "cycle/annotated",

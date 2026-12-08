@@ -61,6 +61,6 @@ final class BirthdaysController extends Controller
             return $this->respondBadRequest($response, ['Duplicate']);
         }
 
-        return $this->respondCreated($response);
+        return $this->respondOk($response);
     }
 }

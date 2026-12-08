@@ -6,9 +6,11 @@ namespace App\Domain\Member;
 
 use Cycle\Annotated\Annotation\Column;
 use Cycle\Annotated\Annotation\Entity;
+use Cycle\Annotated\Annotation\Table\Index;
 use DateTimeImmutable;
 
-#[Entity(database: 'member')]
+#[Entity(database: 'member', table: 'birthdays')]
+#[Index(columns: ['member_id'], unique: true)]
 class Birthday
 {
     public function __construct(

@@ -16,7 +16,7 @@ return function (ContainerBuilder $containerBuilder) {
                 'timezone' => $_ENV['TIMEZONE'] ?? 'UTC',
                 'displayErrorDetails' => filter_var($_ENV['DEBUG'], FILTER_VALIDATE_BOOLEAN), // Should be set to false in production
                 'logError'            => true,
-                'logErrorDetails'     => false,
+                'logErrorDetails'     => true,
                 'logger' => [
                     'name' => 'API',
                     'path' => isset($_ENV['docker']) ? 'php://stdout' : __DIR__ . '/../logs/app.log',

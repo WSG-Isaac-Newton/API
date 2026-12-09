@@ -6,6 +6,7 @@ namespace App\Application\Handlers;
 
 use App\Application\Actions\ActionError;
 use App\Application\Actions\ActionPayload;
+use Override;
 use Psr\Http\Message\ResponseInterface as Response;
 use Slim\Exception\HttpBadRequestException;
 use Slim\Exception\HttpException;
@@ -65,5 +66,17 @@ class HttpErrorHandler extends SlimErrorHandler
         $response->getBody()->write($encodedPayload);
 
         return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    #[Override]
+    protected function logError(string $error): void
+    {
+        $this->logger->error(sprintf(
+            '%s: %s in %s:%d',
+            $this->exception::class,
+            $this->exception->getMessage(),
+            $this->exception->getFile(),
+            $this->exception->getLine()
+        ));
     }
 }

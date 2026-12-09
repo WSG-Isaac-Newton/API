@@ -6,8 +6,8 @@ Method | URI
 `GET` | /members/todays-birthdays
 `GET` | /members/rfid/{rfid}
 `DELETE` | /members/rfid/{rfid}
-`POST` | /members/rfid/{rfid}/activate
 `PUT` | /members/{id}/rfid/{rfid}
+`POST` | /members/rfid/activate/{token}
 
 #### Database migrations
 ```sql

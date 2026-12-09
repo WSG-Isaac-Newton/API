@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Member;
 
+use App\Domain\DomainException\DuplicateException;
+use App\Domain\DomainException\InvalidException;
 use App\Domain\DomainException\NotFoundException;
 use App\Domain\Member\Entities\RfidRegistration;
 use App\Domain\Member\RfidRepositoryInterface;
@@ -45,12 +47,23 @@ final class RfidRepository extends CycleORMRepository implements RfidRepositoryI
     }
 
     #[Override]
-    public function activate(string $rfid): RfidRegistration
+    public function activate(string $token): RfidRegistration
     {
-        $registration = $this->get($rfid);
+        $activationTokenHash = hash('sha256', $token);
+
+        /** @var RfidRegistration */
+        $registration = $this->repository->findOne(['activation_token_hash' => $activationTokenHash]);
+
+        if (is_null($registration))
+            throw new NotFoundException();
+
+        if ($registration->isActivated)
+            throw new DuplicateException();
+
+        if (is_null($registration->activationTokenValidUntil) || $registration->activationTokenValidUntil < new DateTimeImmutable())
+            throw new InvalidException();
 
         $registration->isActivated = true;
-        $registration->activationTokenHash = null;
         $registration->activationTokenValidUntil = null;
 
         $this->persist($registration);

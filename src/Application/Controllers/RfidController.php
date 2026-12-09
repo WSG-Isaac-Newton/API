@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\Controllers;
 
+use App\Domain\DomainException\DuplicateException;
+use App\Domain\DomainException\InvalidException;
 use App\Domain\DomainException\NotFoundException;
 use App\Domain\Member\Entities\RfidRegistration;
 use App\Domain\Member\RfidRepositoryInterface;
@@ -38,11 +40,19 @@ final class RfidController extends Controller
     }
 
     /**
-     * POST /members/rfid/{rfid}/activate
+     * POST /members/rfid/activate/{token}
      */
     public function activate(Request $request, Response $response, array $args): Response
     {
-        $registration = $this->rfidRepository->activate($args['rfid']);
+        try {
+            $registration = $this->rfidRepository->activate($args['token']);
+        } catch (DuplicateException $th) {
+            return $this->respondBadRequest($response, ['Already activated']);
+        } catch (InvalidException $th) {
+            return $this->respondBadRequest($response, ['Token no longer valid']);
+        } catch (NotFoundException $th) {
+            return $this->respondNotFound($response);
+        }
 
         return $this->respondWithRfidRegistration($response, $registration);
     }

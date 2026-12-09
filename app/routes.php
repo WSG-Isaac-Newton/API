@@ -59,9 +59,9 @@ return function (App $app) {
         $routeGroup->get('/todays-birthdays', [BirthdaysController::class, 'index'])->add("BasicAuth.BirthdayConsumer");
         
         $routeGroup->group('', function (RouteGroup $rfidRouteGroup) {
+            $rfidRouteGroup->post('/rfid/activate/{token}', [RfidController::class, 'activate']);
             $rfidRouteGroup->get('/rfid/{rfid}', [RfidController::class, 'show']);
             $rfidRouteGroup->delete('/rfid/{rfid}', [RfidController::class, 'delete']);
-            $rfidRouteGroup->post('/rfid/{rfid}/activate', [RfidController::class, 'activate']);
             $rfidRouteGroup->put('/{id:[0-9]+}/rfid/{rfid}', [RfidController::class, 'store']);
         })->add('BasicAuth.Rfid');
     });

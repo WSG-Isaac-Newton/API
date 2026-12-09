@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Member;
 
+use App\Domain\DomainException\DuplicateException;
+use App\Domain\DomainException\InvalidException;
 use App\Domain\DomainException\NotFoundException;
 use App\Domain\Member\Entities\RfidRegistration;
 
@@ -20,9 +22,11 @@ interface RfidRepositoryInterface
     public function add(RfidRegistration $registration): RfidRegistration;
 
     /**
-     * @throws never
+     * @throws DuplicateException
+     * @throws InvalidException
+     * @throws NotFoundException
      */
-    public function activate(string $rfid): RfidRegistration;
+    public function activate(string $token): RfidRegistration;
 
     /**
      * @throws never

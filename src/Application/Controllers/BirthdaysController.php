@@ -4,8 +4,8 @@ namespace App\Application\Controllers;
 
 use App\Domain\Congressus\Webhook\Member;
 use App\Domain\DomainException\DuplicateException;
-use App\Domain\Member\Birthday;
 use App\Domain\Member\BirthdayRepositoryInterface;
+use App\Domain\Member\Entities\Birthday;
 use DateTimeImmutable;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;

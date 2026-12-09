@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence\Member;
 
 use App\Domain\DomainException\DuplicateException;
-use App\Domain\Member\Birthday;
 use App\Domain\Member\BirthdayRepositoryInterface;
+use App\Domain\Member\Entities\Birthday;
 use App\Infrastructure\Persistence\CycleORMRepository;
 use Cycle\ORM\ORMInterface;
 use Override;

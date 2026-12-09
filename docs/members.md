@@ -28,7 +28,8 @@ CREATE TABLE `rfid` (
   `is_activated` tinyint(1) NOT NULL DEFAULT 0,
   `activation_token_hash` varchar(255) DEFAULT NULL,
   `activation_token_valid_until` datetime DEFAULT NULL,
-  `last_used_at` datetime DEFAULT NULL,
+  `registered_at` datetime NOT NULL,
+  `last_used_at` datetime NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `rfid` (`rfid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci

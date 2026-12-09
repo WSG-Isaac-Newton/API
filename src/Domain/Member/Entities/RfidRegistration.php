@@ -7,6 +7,7 @@ namespace App\Domain\Member\Entities;
 use Cycle\Annotated\Annotation\Column;
 use Cycle\Annotated\Annotation\Entity;
 use Cycle\Annotated\Annotation\Table\Index;
+use DateTime;
 use DateTimeImmutable;
 
 #[Entity(database: 'member', table: 'rfid')]
@@ -32,8 +33,11 @@ class RfidRegistration
         #[Column(type: 'datetime', nullable: true)]
         public ?DateTimeImmutable $activationTokenValidUntil,
 
-        #[Column(type: 'datetime', nullable: true)]
-        public ?DateTimeImmutable $lastUsedAt,
+        #[Column(type: 'datetime')]
+        public DateTimeImmutable $registeredAt,
+
+        #[Column(type: 'datetime')]
+        public DateTimeImmutable $lastUsedAt,
     ) {}
 
     public static function createUnactivated(
@@ -49,6 +53,7 @@ class RfidRegistration
             isActivated: false,
             activationTokenHash: $activationTokenHash,
             activationTokenValidUntil: $activationTokenValidUntil,
+            registeredAt: new DateTimeImmutable(),
             lastUsedAt: new DateTimeImmutable(),
         );
     }

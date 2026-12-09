@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Member;
+namespace App\Domain\Member\Entities;
 
 use Cycle\Annotated\Annotation\Column;
 use Cycle\Annotated\Annotation\Entity;

@@ -95,6 +95,13 @@ return function (ContainerBuilder $containerBuilder) {
                 Scope::Rfid,
             );
         },
+        "BasicAuth.EventPins" => function (ContainerInterface $c) {
+            return new BasicAuthMiddleware(
+                $c->get(ResponseFactoryInterface::class),
+                $c->get(BasicAuthRepository::class),
+                Scope::EventPins,
+            );
+        },
 
 
         /* Puzzles */

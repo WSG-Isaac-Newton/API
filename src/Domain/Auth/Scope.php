@@ -9,4 +9,5 @@ enum Scope: string
     case DirectoryEventProducer = 'DirectoryEventProducer';
     case DirectoryEventConsumer = 'DirectoryEventConsumer';
     case Rfid = 'Rfid';
+    case EventPins = 'EventPins';
 }

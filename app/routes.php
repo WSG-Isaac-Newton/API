@@ -77,6 +77,6 @@ return function (App $app) {
             $pinsRouteGroup->get('', [EventPinsController::class, 'index']);
             $pinsRouteGroup->put('/{id}', [EventPinsController::class, 'update']);
             $pinsRouteGroup->delete('/{id}', [EventPinsController::class, 'destroy']);
-        });
+        })->add('BasicAuth.EventPins');
     });
 };

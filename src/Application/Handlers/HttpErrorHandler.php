@@ -71,6 +71,9 @@ class HttpErrorHandler extends SlimErrorHandler
     #[Override]
     protected function logError(string $error): void
     {
+        if ($this->exception instanceof HttpException)
+            return;
+
         $this->logger->error(sprintf(
             '%s: %s in %s:%d',
             $this->exception::class,

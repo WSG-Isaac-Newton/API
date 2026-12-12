@@ -31,7 +31,7 @@ final readonly class Member implements ParseableFromRequest
             dateOfBirth:            $member['date_of_birth'],
             isDeleted:              $member['deleted'],
             isLocked:               $member['locked'],
-            isArchived:             $member['status']['archived'],
+            isArchived:             $member['status']['archived'] ?? true,
             mayShowBirthday:        $member["custom_field_data"]["field_preference_birthday"] ?? false,
         );
     }
